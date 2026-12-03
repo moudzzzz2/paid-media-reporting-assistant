@@ -2,7 +2,7 @@
 
 **All data here is simulated.** Trailside is a fictional brand selling insulated bottles.
 
-Status: Milestone 4 of 6 (sample data, importer, reporting engine, dashboard). The report draft is not built yet.
+Status: Milestone 5 of 6. Remaining: reviewer polish (screenshot, video, example report, clean-clone test).
 
 ## Run
 
@@ -17,6 +17,18 @@ python3 -m venv .venv
 Open http://127.0.0.1:8000 and click **Load Trailside sample**, then **View dashboard**. No credentials needed.
 
 Imports are all or nothing. Rows are matched on platform, account_id, campaign_id and date; each upload reports added, updated and identical rows.
+
+## Weekly report
+
+From the dashboard, click **Draft weekly report**, edit the text, then **Download Markdown**.
+
+The default is rule-based and needs no key. To enable the **Draft with AI** button, set a key in the shell before starting the app (see `.env.example`; keep real keys out of git):
+
+```bash
+export ANTHROPIC_API_KEY=your-key
+```
+
+The model only orders the findings and suggests questions. Figures come from the app, and model text containing figures is rejected. If the call fails or times out, the rule-based draft is used and labelled. AI mode sends campaign names and metrics for the flagged campaigns to Anthropic. It has been tested with a stubbed model only, not against the live API.
 
 ## Alert rules
 

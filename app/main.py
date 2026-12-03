@@ -1,14 +1,15 @@
 """Web routes and page rendering. Local single-user tool: no authentication."""
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from fastapi import FastAPI, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app import database, reporting
+from app import database, drafter, reporting
 from app.importer import MAX_BYTES, PLATFORMS, ImportFailed, import_csv
 
 APP = Path(__file__).resolve().parent
@@ -70,7 +71,7 @@ def sample_csv():
     return FileResponse(SAMPLE, media_type="text/csv", filename=SAMPLE.name)
 
 
-def filtered_page(request, template, end, platform):
+def filtered_page(request, template, end, platform, use_ai=False):
     """Render a page for the selected filters; blank values mean the defaults."""
     data = error = None
     try:
@@ -79,9 +80,12 @@ def filtered_page(request, template, end, platform):
         data = reporting.report(end or None, platform or None)
     except ValueError:
         error = "Check the filters: use a real date and a listed platform."
+    context = {"data": data, "error": error, "platform": platform, "platforms": PLATFORMS}
+    if template == "report.html" and data and data["periods"]:
+        context["text"], context["mode"] = drafter.draft(data, use_ai)
+        context["ai_available"] = drafter.ai_available()
     return templates.TemplateResponse(
-        request, template,
-        {"data": data, "error": error, "platform": platform, "platforms": PLATFORMS},
+        request, template, context,
         status_code=400 if error else 200)
 
 
@@ -93,3 +97,22 @@ def dashboard(request: Request, end: str = "", platform: str = ""):
 @app.get("/report")
 def report_page(request: Request, end: str = "", platform: str = ""):
     return filtered_page(request, "report.html", end, platform)
+
+
+# A POST, so that merely opening a page (or another site linking to it) never spends API credit.
+@app.post("/report/ai")
+def report_ai(request: Request, end: str = Form(""), platform: str = Form("")):
+    same_origin(request)
+    return filtered_page(request, "report.html", end, platform, use_ai=True)
+
+
+@app.post("/report/export")
+def report_export(request: Request, end: str = Form(), text: str = Form("")):
+    same_origin(request)
+    try:
+        week = date.fromisoformat(end).isoformat()
+    except ValueError:
+        raise HTTPException(400, "Invalid end date") from None
+    return Response(
+        text.replace("\r\n", "\n"), media_type="text/markdown; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="trailside-week-ending-{week}.md"'})

@@ -21,3 +21,5 @@ th, td { text-align: right; padding: .5rem; border-bottom: 1px solid #ddd; verti
 th:first-child, td:first-child { text-align: left; }
 td small { display: block; color: #555; }
 tbody tr:target { background: #fff3c4; }
+textarea { font: 14px/1.5 ui-monospace, monospace; width: 100%; box-sizing: border-box; padding: .75rem; }
+small { overflow-wrap: anywhere; }

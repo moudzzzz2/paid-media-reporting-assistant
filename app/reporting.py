@@ -124,7 +124,8 @@ def date_range(period):
 
 
 def display_name(name):
-    return name.replace(" · ", " ")
+    # one line only: a name must not be able to add lines or headings to a report
+    return " ".join(name.replace(" · ", " ").split())
 
 
 def alert_text(alert):
