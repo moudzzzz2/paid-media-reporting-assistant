@@ -28,6 +28,7 @@ def test_sample_dashboard():
     for text in ("$3,425", "Previous $2,990", "+14.5%", "3.33×", "$30.04", "114",
                  "$11,400", "Platform-reported", "Nov 9 – Nov 15, 2026", "Nov 2 – Nov 8, 2026",
                  "7 of 7 days",
+                 "<th>CTR</th>", "1.40%", "was 2.00%",
                  "Meta Prospecting ROAS fell from 3.00× to 2.00×. Spend increased from $1,800 "
                  "to $2,200 while purchases fell from 54 to 44.",
                  "Google Shopping Test spent $175 with zero platform-reported purchases.",

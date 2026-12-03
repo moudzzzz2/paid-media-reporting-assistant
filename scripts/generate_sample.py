@@ -17,6 +17,12 @@ CAMPAIGNS = (
 )
 
 
+# (impressions per dollar, clicks per 1,000 impressions); the same everywhere except
+# current-week Prospecting, which gets a higher CPM and a lower click rate to investigate.
+TRAFFIC = (80, 20)
+TRAFFIC_OVERRIDES = {("meta-prospecting", 1): (70, 14)}
+
+
 def split(total):
     """Seven whole-number shares; the remainder goes on the last day."""
     share = total // 7
@@ -32,11 +38,12 @@ def build_rows():
     for week, start in enumerate(WEEKS):
         for platform, account, campaign, name, *weekly in CAMPAIGNS:
             spend, purchases = weekly[week]
+            per_dollar, per_thousand = TRAFFIC_OVERRIDES.get((campaign, week), TRAFFIC)
             for day, (cents, bought) in enumerate(zip(split(spend * 100), split(purchases))):
-                impressions = cents * 8 // 10  # 80 impressions per dollar
+                impressions = cents * per_dollar // 100
                 rows.append(dict(zip(HEADER, (
                     (start + timedelta(day)).isoformat(), platform, account, campaign, name, "USD",
-                    money(cents), impressions, impressions // 50,  # 2% CTR
+                    money(cents), impressions, impressions * per_thousand // 1000,
                     bought, money(bought * 100 * 100),  # $100 per purchase
                 ))))
     return rows

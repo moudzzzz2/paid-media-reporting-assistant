@@ -13,7 +13,9 @@ SUMS = ("spend_cents", "revenue_cents", "purchases")
 def _metrics(rows):
     """Period totals; ratios come from the totals, never from averaged daily values."""
     spend, revenue, purchases = (sum(row[name] for row in rows) for name in SUMS)
+    impressions, clicks = (sum(row[name] for row in rows) for name in ("impressions", "clicks"))
     return {
+        "ctr": clicks / impressions * 100 if impressions else None,
         "spend_cents": spend,
         "revenue_cents": revenue,
         "purchases": purchases,
@@ -108,6 +110,10 @@ def money(cents):
 
 def ratio(value):
     return DASH if value is None else f"{value:.2f}×"
+
+
+def rate(value):
+    return DASH if value is None else f"{value:.2f}%"
 
 
 def count(value):

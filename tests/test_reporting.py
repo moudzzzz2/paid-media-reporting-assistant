@@ -142,3 +142,17 @@ def test_bad_end_date_raises_value_error(end):
     import_csv(SAMPLE)
     with pytest.raises(ValueError):
         report(end=end)
+
+
+def test_only_prospecting_click_rate_drops():
+    import_csv(SAMPLE)
+    rates = {c["campaign_id"]: (round(c["previous"]["ctr"], 2), round(c["current"]["ctr"], 2))
+             for c in report()["campaigns"]}
+    assert rates.pop("meta-prospecting") == (2.0, 1.4)
+    assert set(rates.values()) == {(2.0, 2.0)}
+
+
+def test_click_rate_is_none_without_impressions():
+    row = "2026-11-02,Meta Ads,a,c,N,USD,0.00,0,0,0,0.00"
+    import_csv(f"{','.join(HEADER)}\n{row}".encode())
+    assert report()["campaigns"][0]["current"]["ctr"] is None

@@ -26,7 +26,7 @@ Open http://127.0.0.1:8000, then:
 
 ## What the sample shows
 
-Week of Nov 9–15 against Nov 2–8: spend $3,425 (+$435), platform-reported revenue $11,400 (−$500). Meta Prospecting spent $400 more and recorded $1,000 less revenue; Meta Retargeting gained $700 on the same spend. [Example exported report](samples/example_report.md).
+Week of Nov 9–15 against Nov 2–8: spend $3,425 (+$435), platform-reported revenue $11,400 (−$500). Meta Prospecting spent $400 more and recorded $1,000 less revenue; Meta Retargeting gained $700 on the same spend. In the campaign table, Prospecting's click-through rate (CTR) falls from 2.00% to 1.40% while other campaigns hold at 2.00%. [Example exported report](samples/example_report.md).
 
 ## Imports
 

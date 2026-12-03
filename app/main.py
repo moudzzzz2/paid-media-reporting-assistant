@@ -21,7 +21,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1
 app.mount("/static", StaticFiles(directory=APP / "static"), name="static")
 templates = Jinja2Templates(directory=APP / "templates")
 templates.env.filters.update({name: getattr(reporting, name) for name in (
-    "money", "ratio", "count", "percent", "date_range", "display_name", "alert_text")})
+    "money", "ratio", "rate", "count", "percent", "date_range", "display_name", "alert_text")})
 templates.env.globals["RULE_LABELS"] = reporting.RULE_LABELS
 
 

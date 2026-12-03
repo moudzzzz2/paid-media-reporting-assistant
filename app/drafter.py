@@ -40,7 +40,7 @@ def ai_provider():
 
 def findings_payload(data):
     """Only findings from the already-filtered report are sent to the model."""
-    metrics = ("spend_cents", "revenue_cents", "purchases", "roas")
+    metrics = ("spend_cents", "revenue_cents", "purchases", "roas", "ctr")
     return [{
         "finding_id": a["id"],
         "rule": a["rule"],

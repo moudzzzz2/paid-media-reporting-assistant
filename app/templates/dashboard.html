@@ -9,7 +9,7 @@
 <body>
 {# One place that formats a metric; a period with no data shows a dash. #}
 {% macro show(metrics, field) -%}
-  {%- if not metrics.days %}—{% elif field == "roas" %}{{ metrics[field] | ratio }}{% elif field == "purchases" %}{{ metrics[field] | count }}{% else %}{{ metrics[field] | money }}{% endif -%}
+  {%- if not metrics.days %}—{% elif field == "roas" %}{{ metrics[field] | ratio }}{% elif field == "ctr" %}{{ metrics[field] | rate }}{% elif field == "purchases" %}{{ metrics[field] | count }}{% else %}{{ metrics[field] | money }}{% endif -%}
 {%- endmacro %}
 <nav aria-label="Main">
   <a href="/">Import</a>
@@ -70,13 +70,13 @@
   <h2>Campaign breakdown</h2>
   <div class="scroll">
   <table>
-    <thead><tr><th>Campaign</th><th>Spend</th><th>Revenue</th><th>Purchases</th><th>ROAS</th><th>CPA</th><th>Days</th></tr></thead>
+    <thead><tr><th>Campaign</th><th>Spend</th><th>Revenue</th><th>Purchases</th><th>ROAS</th><th>CPA</th><th>CTR</th><th>Days</th></tr></thead>
     <tbody>
     {% for c in data.campaigns %}
       <tr id="campaign-{{ loop.index }}">
         <td>{{ c.campaign_name | display_name }}<small>{{ c.platform }}</small>
           {% for alert in data.alerts if alert.platform == c.platform and alert.account_id == c.account_id and alert.campaign_id == c.campaign_id %}<span class="flag">{{ RULE_LABELS[alert.rule] }}</span>{% endfor %}</td>
-        {% for field in ["spend_cents", "revenue_cents", "purchases", "roas", "cpa_cents"] %}
+        {% for field in ["spend_cents", "revenue_cents", "purchases", "roas", "cpa_cents", "ctr"] %}
         <td>{{ show(c.current, field) }}<small>was {{ show(c.previous, field) }}</small></td>
         {% endfor %}
         <td>{{ c.current.days }} of 7<small>was {{ c.previous.days }} of 7</small></td>
