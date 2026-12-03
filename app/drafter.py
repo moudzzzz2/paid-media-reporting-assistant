@@ -7,7 +7,7 @@ import re
 import anthropic
 from pydantic import BaseModel
 
-from app.reporting import alert_text, count, date_range, display_name, money, percent, ratio
+from app.reporting import alert_text, count, date_range, display_name, money, percent, rate, ratio
 
 MODEL = "claude-opus-5-5"
 OPENROUTER_MODEL = "anthropic/claude-opus-5.5"
@@ -193,6 +193,9 @@ def draft(data, use_ai=False):
         old = show(before[field]) if before["days"] else "—"
         return f"- {label}: {value} (previous {old}, {percent(change[field])})"
 
+    def ctr_line(label, current, previous):
+        return f"- {label}: {rate(current['ctr'])} (previous {rate(previous['ctr'])})"
+
     parts = [
         "# Trailside weekly report" if simulated else "# Weekly media report",
         "",
@@ -211,6 +214,9 @@ def draft(data, use_ai=False):
         line("Purchases", "purchases", count),
         line("ROAS", "roas", ratio),
         line("CPA", "cpa_cents", money),
+        ctr_line("CTR", now, before),
+        *(ctr_line(f"{display_name(a['campaign_name'])} CTR", a["current"], a["previous"])
+          for a in data["alerts"]),
         "",
         "## Next checks",
         "",

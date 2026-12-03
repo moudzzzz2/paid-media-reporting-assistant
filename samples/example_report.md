@@ -13,6 +13,9 @@ Trailside spent $3,425 this week, up $435, while platform-reported revenue fell 
 - Purchases: 114 (previous 119, -4.2%)
 - ROAS: 3.33× (previous 3.98×, -16.4%)
 - CPA: $30.04 (previous $25.13, +19.6%)
+- CTR: 1.63% (previous 2.00%)
+- Meta Prospecting CTR: 1.40% (previous 2.00%)
+- Google Shopping Test CTR: 2.00% (previous 2.00%)
 
 ## Next checks
 

@@ -224,3 +224,10 @@ def test_provider_name_is_shown_before_sending(monkeypatch):
     import_csv(SAMPLE)
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-not-a-real-key")
     assert "to OpenRouter" in client.get("/report").text
+
+
+def test_report_prints_click_rates():
+    text, _ = drafter.draft(sample())
+    assert "- CTR: 1.63% (previous 2.00%)" in text
+    assert "- Meta Prospecting CTR: 1.40% (previous 2.00%)" in text
+    assert "- Google Shopping Test CTR: 2.00% (previous 2.00%)" in text
