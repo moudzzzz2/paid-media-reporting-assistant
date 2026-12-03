@@ -10,6 +10,8 @@ from pydantic import BaseModel
 from app.reporting import alert_text, count, date_range, display_name, money, percent, ratio
 
 MODEL = "claude-opus-5-5"
+OPENROUTER_MODEL = "anthropic/claude-opus-5.5"
+OPENROUTER_URL = "https://openrouter.ai/api"  # Anthropic-compatible endpoint
 TIMEOUT_SECONDS = 30
 MAX_CHECK_CHARS = 300
 
@@ -29,8 +31,11 @@ class Checks(BaseModel):
     next_checks: list[Check]
 
 
-def ai_available():
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+def ai_provider():
+    """OpenRouter if its key is set, else Anthropic, else None (rule-based only)."""
+    if os.environ.get("OPENROUTER_API_KEY"):
+        return "OpenRouter"
+    return "Anthropic" if os.environ.get("ANTHROPIC_API_KEY") else None
 
 
 def findings_payload(data):
@@ -60,7 +65,27 @@ def preset_check(alert):
     return f"Review the {name} breakdown by creative and placement to see {goal}."
 
 
+def _call_openrouter(payload):
+    # No beta features here, so ask for JSON in the prompt and validate it ourselves.
+    client = anthropic.Anthropic(
+        base_url=OPENROUTER_URL, api_key=None, auth_token=os.environ["OPENROUTER_API_KEY"],
+        timeout=TIMEOUT_SECONDS, max_retries=0)
+    response = client.messages.create(
+        model=OPENROUTER_MODEL,
+        max_tokens=4000,  # bounds the cost of one click
+        system=SYSTEM + "\nReply with only JSON matching this schema:\n"
+        + json.dumps(Checks.model_json_schema()),
+        messages=[{"role": "user", "content": json.dumps(payload)}],
+    )
+    if response.stop_reason != "end_turn":
+        raise ValueError(f"unusable response: {response.stop_reason}")
+    text = "".join(block.text for block in response.content if block.type == "text").strip()
+    return Checks.model_validate_json(re.sub(r"^```(?:json)?\s*|\s*```$", "", text))
+
+
 def _call_model(payload):
+    if ai_provider() == "OpenRouter":
+        return _call_openrouter(payload)
     client = anthropic.Anthropic(timeout=TIMEOUT_SECONDS, max_retries=0)
     response = client.beta.messages.parse(
         model=MODEL,
@@ -154,7 +179,7 @@ def draft(data, use_ai=False):
     brand = "Trailside" if simulated else "The account"
 
     mode, checks = "rule-based", [f"- {preset_check(a)}" for a in data["alerts"]]
-    if use_ai and data["alerts"] and ai_available():
+    if use_ai and data["alerts"] and ai_provider():
         try:
             checks, mode = _ai_lines(data), "AI"
         except Exception:  # any provider or validation failure must still give a report

@@ -1,5 +1,7 @@
+import json
 from html import unescape
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -17,6 +19,7 @@ client = TestClient(app)
 def isolated(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAILSIDE_DB", str(tmp_path / "test.db"))
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
 
 
 def model_returns(monkeypatch, checks):
@@ -175,3 +178,49 @@ def test_numeric_campaign_name_does_not_let_model_figures_through(monkeypatch):
 def test_committed_example_report_is_current():
     example = Path(__file__).resolve().parent.parent / "samples" / "example_report.md"
     assert example.read_text(encoding="utf-8") == drafter.draft(sample())[0]
+
+
+def fake_openrouter(monkeypatch, reply, stop_reason="end_turn"):
+    seen = {}
+
+    def client(**kwargs):
+        seen["client"] = kwargs
+
+        def create(**request):
+            seen["request"] = request
+            return SimpleNamespace(stop_reason=stop_reason,
+                                   content=[SimpleNamespace(type="text", text=reply)])
+        return SimpleNamespace(messages=SimpleNamespace(create=create))
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-not-a-real-key")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "must-not-be-sent")
+    monkeypatch.setattr(drafter.anthropic, "Anthropic", client)
+    return seen
+
+
+@pytest.mark.parametrize("wrap", ["{}", "```json\n{}\n```"])
+def test_openrouter_request_and_reply(monkeypatch, wrap):
+    data = sample()
+    body = json.dumps({"next_checks": [
+        {"finding_id": data["alerts"][0]["id"], "suggested_check": "Did one creative stall?"}]})
+    seen = fake_openrouter(monkeypatch, wrap.format(body))
+    text, mode = drafter.draft(data, use_ai=True)
+    assert mode == "AI" and "Did one creative stall?" in text
+    assert seen["client"]["base_url"] == "https://openrouter.ai/api"
+    assert seen["client"]["auth_token"] == "test-not-a-real-key"
+    assert seen["client"]["api_key"] is None  # the Anthropic key never goes to OpenRouter
+    assert seen["request"]["model"] == "anthropic/claude-opus-5.5"
+    assert "betas" not in seen["request"]
+
+
+@pytest.mark.parametrize("reply,stop", [
+    ("not json", "end_turn"), ('{"other": 1}', "end_turn"), ('{"next_checks": []}', "max_tokens")])
+def test_openrouter_bad_reply_falls_back(monkeypatch, reply, stop):
+    fake_openrouter(monkeypatch, reply, stop)
+    assert drafter.draft(sample(), use_ai=True)[1] == "rule-based (AI unavailable)"
+
+
+def test_provider_name_is_shown_before_sending(monkeypatch):
+    import_csv(SAMPLE)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-not-a-real-key")
+    assert "to OpenRouter" in client.get("/report").text

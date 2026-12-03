@@ -24,15 +24,15 @@
     {% if mode == "AI" %}Figures come from the app; the questions come from the model.
     {% else %}Next checks use preset wording for each alert type.{% endif %}</p>
 
-  {% if ai_available %}
+  {% if ai_provider %}
   <form method="post" action="/report/ai">
     <input type="hidden" name="end" value="{{ data.periods.current[1] }}">
     <input type="hidden" name="platform" value="{{ platform }}">
     <button type="submit">Draft with AI</button>
-    <span class="note">Sends the alert findings to Anthropic and replaces the text below.</span>
+    <span class="note">Sends the alert findings to {{ ai_provider }} and replaces the text below.</span>
   </form>
   {% else %}
-  <p class="note">AI drafting is off: no ANTHROPIC_API_KEY is set.</p>
+  <p class="note">AI drafting is off: no OPENROUTER_API_KEY or ANTHROPIC_API_KEY is set.</p>
   {% endif %}
 
   <form method="post" action="/report/export">

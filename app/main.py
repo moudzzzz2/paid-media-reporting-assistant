@@ -83,7 +83,7 @@ def filtered_page(request, template, end, platform, use_ai=False):
     context = {"data": data, "error": error, "platform": platform, "platforms": PLATFORMS}
     if template == "report.html" and data and data["periods"]:
         context["text"], context["mode"] = drafter.draft(data, use_ai)
-        context["ai_available"] = drafter.ai_available()
+        context["ai_provider"] = drafter.ai_provider()
     return templates.TemplateResponse(
         request, template, context,
         status_code=400 if error else 200)
