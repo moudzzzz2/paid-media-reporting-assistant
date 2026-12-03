@@ -1,0 +1,57 @@
+date,platform,account_id,campaign_id,campaign_name,currency,spend,impressions,clicks,purchases,revenue
+2026-11-02,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,257.14,20571,411,7,700.00
+2026-11-03,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,257.14,20571,411,7,700.00
+2026-11-04,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,257.14,20571,411,7,700.00
+2026-11-05,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,257.14,20571,411,7,700.00
+2026-11-06,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,257.14,20571,411,7,700.00
+2026-11-07,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,257.14,20571,411,7,700.00
+2026-11-08,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,257.16,20572,411,12,1200.00
+2026-11-02,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,5,500.00
+2026-11-03,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,5,500.00
+2026-11-04,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,5,500.00
+2026-11-05,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,5,500.00
+2026-11-06,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,5,500.00
+2026-11-07,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,5,500.00
+2026-11-08,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,5,500.00
+2026-11-02,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-03,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-04,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-05,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-06,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-07,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-08,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-02,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,20.00,1600,32,0,0.00
+2026-11-03,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,20.00,1600,32,0,0.00
+2026-11-04,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,20.00,1600,32,0,0.00
+2026-11-05,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,20.00,1600,32,0,0.00
+2026-11-06,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,20.00,1600,32,0,0.00
+2026-11-07,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,20.00,1600,32,0,0.00
+2026-11-08,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,20.00,1600,32,2,200.00
+2026-11-09,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,314.28,25142,502,6,600.00
+2026-11-10,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,314.28,25142,502,6,600.00
+2026-11-11,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,314.28,25142,502,6,600.00
+2026-11-12,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,314.28,25142,502,6,600.00
+2026-11-13,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,314.28,25142,502,6,600.00
+2026-11-14,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,314.28,25142,502,6,600.00
+2026-11-15,Meta Ads,ts-meta-001,meta-prospecting,Meta · Prospecting,USD,314.32,25145,502,8,800.00
+2026-11-09,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,6,600.00
+2026-11-10,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,6,600.00
+2026-11-11,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,6,600.00
+2026-11-12,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,6,600.00
+2026-11-13,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,6,600.00
+2026-11-14,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,6,600.00
+2026-11-15,Meta Ads,ts-meta-001,meta-retargeting,Meta · Retargeting,USD,100.00,8000,160,6,600.00
+2026-11-09,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-10,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-11,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-12,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-13,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-14,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-15,Google Ads,ts-google-001,google-brand-search,Google · Brand Search,USD,50.00,4000,80,4,400.00
+2026-11-09,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,25.00,2000,40,0,0.00
+2026-11-10,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,25.00,2000,40,0,0.00
+2026-11-11,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,25.00,2000,40,0,0.00
+2026-11-12,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,25.00,2000,40,0,0.00
+2026-11-13,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,25.00,2000,40,0,0.00
+2026-11-14,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,25.00,2000,40,0,0.00
+2026-11-15,Google Ads,ts-google-001,google-shopping-test,Google · Shopping Test,USD,25.00,2000,40,0,0.00
