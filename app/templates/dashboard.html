@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — Paid Media Reporting Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{# One place that formats a metric; a period with no data shows a dash. #}
+{% macro show(metrics, field) -%}
+  {%- if not metrics.days %}—{% elif field == "roas" %}{{ metrics[field] | ratio }}{% elif field == "purchases" %}{{ metrics[field] | count }}{% else %}{{ metrics[field] | money }}{% endif -%}
+{%- endmacro %}
+<main class="wide">
+  <nav><a href="/">Import</a> <a href="/dashboard">Dashboard</a></nav>
+  <h1>Weekly performance</h1>
+  <p class="note">Revenue and purchases are platform-reported. The Trailside sample is simulated data.</p>
+
+  {% if error %}
+  <p class="error" role="alert">{{ error }} <a href="/dashboard">Reset filters</a></p>
+  {% elif not data.periods %}
+  <p>No data yet. <a href="/">Load the sample or upload a CSV</a>.</p>
+  {% else %}
+  {% set now = data.totals.current %}
+  {% set before = data.totals.previous %}
+  {% set change = data.totals.change %}
+
+  <form method="get" action="/dashboard">
+    <label for="end">Week ending</label>
+    <input type="date" id="end" name="end" value="{{ data.periods.current[1] }}">
+    <select name="platform" aria-label="Platform">
+      <option value="">All platforms</option>
+      {% for name in platforms %}<option {% if name == platform %}selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+    <button type="submit">Apply</button>
+  </form>
+  <p><strong>{{ data.periods.current | date_range }}</strong> ({{ now.days }} of 7 days)
+     compared with {{ data.periods.previous | date_range }} ({{ before.days }} of 7 days)</p>
+
+  <section class="cards" aria-label="Summary">
+    {% for title, field in [("Spend", "spend_cents"), ("Purchases (platform-reported)", "purchases"), ("ROAS (platform-reported)", "roas"), ("CPA", "cpa_cents")] %}
+    <div class="card">
+      <h3>{{ title }}</h3>
+      <strong>{{ show(now, field) }}</strong>
+      Previous {{ show(before, field) }} · {{ change[field] | percent }}
+    </div>
+    {% endfor %}
+  </section>
+  <p>Platform-reported revenue: <strong>{{ show(now, "revenue_cents") }}</strong>,
+     previous {{ show(before, "revenue_cents") }} ({{ change.revenue_cents | percent }}).</p>
+
+  <h2>Campaigns to review</h2>
+  {% for alert in data.alerts %}
+  <div class="alert">
+    <span class="flag">Needs review: {{ RULE_LABELS[alert.rule] }}</span>
+    <p>{{ alert | alert_text }}</p>
+    {% for c in data.campaigns %}
+      {% if c.platform == alert.platform and c.account_id == alert.account_id and c.campaign_id == alert.campaign_id %}
+      <a href="#campaign-{{ loop.index }}">Show {{ alert.campaign_name | display_name }} figures</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No campaigns met the alert thresholds for this period.</p>
+  {% endfor %}
+
+  <h2>Campaign breakdown</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Campaign</th><th>Spend</th><th>Revenue</th><th>Purchases</th><th>ROAS</th><th>CPA</th><th>Days</th></tr></thead>
+    <tbody>
+    {% for c in data.campaigns %}
+      <tr id="campaign-{{ loop.index }}">
+        <td>{{ c.campaign_name | display_name }}<small>{{ c.platform }}</small>
+          {% for alert in data.alerts if alert.platform == c.platform and alert.account_id == c.account_id and alert.campaign_id == c.campaign_id %}<span class="flag">{{ RULE_LABELS[alert.rule] }}</span>{% endfor %}</td>
+        {% for field in ["spend_cents", "revenue_cents", "purchases", "roas", "cpa_cents"] %}
+        <td>{{ show(c.current, field) }}<small>was {{ show(c.previous, field) }}</small></td>
+        {% endfor %}
+        <td>{{ c.current.days }} of 7<small>was {{ c.previous.days }} of 7</small></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <p><a href="/report?end={{ data.periods.current[1] }}&amp;platform={{ platform.replace(' ', '+') }}">Draft weekly report</a></p>
+  {% endif %}
+</main>
+</body>
+</html>

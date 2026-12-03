@@ -7,3 +7,17 @@ button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
 .ok, .error { padding: .75rem 1rem; border-left: 4px solid; overflow-wrap: anywhere; }
 .ok { border-color: #1a7f37; background: #eef8f0; }
 .error { border-color: #b42318; background: #fdf0ef; }
+nav { display: flex; gap: 1rem; }
+main.wide { max-width: 62rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; }
+.card, .alert { border: 1px solid #d0d0d0; border-radius: 6px; padding: .75rem 1rem; }
+.card strong { display: block; font-size: 1.8rem; }
+.card h3 { margin: 0; font-size: .9rem; font-weight: 500; }
+.alert { border-left: 4px solid #b42318; margin-bottom: .75rem; }
+.flag { color: #8a1c13; font-weight: 600; font-size: .85rem; display: block; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: right; padding: .5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+th:first-child, td:first-child { text-align: left; }
+td small { display: block; color: #555; }
+tbody tr:target { background: #fff3c4; }

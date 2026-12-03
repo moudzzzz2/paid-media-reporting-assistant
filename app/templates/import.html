@@ -8,11 +8,12 @@
 </head>
 <body>
 <main>
+  <nav><a href="/">Import</a> <a href="/dashboard">Dashboard</a></nav>
   <h1>Import campaign data</h1>
   <p class="note">The Trailside sample is simulated data for a fictional brand.</p>
 
   {% if result %}
-  <p class="ok" role="status">Import complete: {{ result.added }} added, {{ result.updated }} updated, {{ result.identical }} identical.</p>
+  <p class="ok" role="status">Import complete: {{ result.added }} added, {{ result.updated }} updated, {{ result.identical }} identical. <a href="/dashboard">View dashboard</a></p>
   {% endif %}
   {% if errors %}
   <div class="error" role="alert">

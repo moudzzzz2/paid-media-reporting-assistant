@@ -92,3 +92,54 @@ def report(end=None, platform=None):
     return {"periods": {"current": (start, end), "previous": (previous_start, previous_end)},
             "platform": platform, "totals": split(rows), "campaigns": campaigns,
             "alerts": alerts}
+
+
+# Display formatting, shared by the dashboard and the report writer. None renders as a dash.
+DASH = "—"
+RULE_LABELS = {"roas_decline": "ROAS decline", "spend_no_purchases": "Spend without purchases"}
+
+
+def money(cents):
+    if cents is None:
+        return DASH
+    cents = round(cents)
+    return f"${cents // 100:,}" if cents % 100 == 0 else f"${cents / 100:,.2f}"
+
+
+def ratio(value):
+    return DASH if value is None else f"{value:.2f}×"
+
+
+def count(value):
+    return DASH if value is None else f"{value:,}"
+
+
+def percent(value):
+    return DASH if value is None else f"{value:+.1f}%"
+
+
+def date_range(period):
+    first, last = (date.fromisoformat(day) for day in period)
+    return f"{first:%b} {first.day} – {last:%b} {last.day}, {last.year}"
+
+
+def display_name(name):
+    return name.replace(" · ", " ")
+
+
+def alert_text(alert):
+    name, now, before = display_name(alert["campaign_name"]), alert["current"], alert["previous"]
+    if alert["rule"] == "spend_no_purchases":
+        partial = f" ({now['days']} of 7 days imported)" if now["days"] < 7 else ""
+        return (f"{name} spent {money(now['spend_cents'])} with zero platform-reported "
+                f"purchases{partial}.")
+
+    def moved(field, show, up, down):
+        old, new = before[field], now[field]
+        if old == new:
+            return f"held at {show(new)}"
+        return f"{up if new > old else down} from {show(old)} to {show(new)}"
+
+    return (f"{name} ROAS fell from {ratio(before['roas'])} to {ratio(now['roas'])}. "
+            f"Spend {moved('spend_cents', money, 'increased', 'decreased')} while purchases "
+            f"{moved('purchases', count, 'rose', 'fell')}.")

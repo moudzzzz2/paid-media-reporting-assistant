@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly report — Paid Media Reporting Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <nav><a href="/">Import</a> <a href="/dashboard">Dashboard</a></nav>
+  <h1>Weekly report</h1>
+  {% if error %}
+  <p class="error" role="alert">{{ error }}</p>
+  {% elif not data.periods %}
+  <p>No data yet. <a href="/">Load the sample or upload a CSV</a>.</p>
+  {% else %}
+  <p>{{ data.periods.current | date_range }} · {{ platform or "All platforms" }}</p>
+  <p>The editable draft and export are not built yet (Milestone 5).</p>
+  {% endif %}
+</main>
+</body>
+</html>

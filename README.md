@@ -2,7 +2,7 @@
 
 **All data here is simulated.** Trailside is a fictional brand selling insulated bottles.
 
-Status: Milestone 3 of 6 (sample data, importer, reporting engine). Dashboard and report are not built yet.
+Status: Milestone 4 of 6 (sample data, importer, reporting engine, dashboard). The report draft is not built yet.
 
 ## Run
 
@@ -14,7 +14,7 @@ python3 -m venv .venv
 .venv/bin/python -m uvicorn app.main:app
 ```
 
-Open http://127.0.0.1:8000 and click **Load Trailside sample**. No credentials needed.
+Open http://127.0.0.1:8000 and click **Load Trailside sample**, then **View dashboard**. No credentials needed.
 
 Imports are all or nothing. Rows are matched on platform, account_id, campaign_id and date; each upload reports added, updated and identical rows.
 
