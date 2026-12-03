@@ -1,0 +1,9 @@
+body { font: 16px/1.5 system-ui, sans-serif; color: #1c1c1c; margin: 0; padding: 2rem 1rem; }
+main { max-width: 40rem; margin: auto; }
+form { margin: 1.5rem 0; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+label { flex-basis: 100%; }
+button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
+.note { color: #555; }
+.ok, .error { padding: .75rem 1rem; border-left: 4px solid; overflow-wrap: anywhere; }
+.ok { border-color: #1a7f37; background: #eef8f0; }
+.error { border-color: #b42318; background: #fdf0ef; }

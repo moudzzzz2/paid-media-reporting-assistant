@@ -2,13 +2,27 @@
 
 **All data here is simulated.** Trailside is a fictional brand selling insulated bottles.
 
-Status: Milestone 1 of 6 (sample data). The app itself is not built yet.
+Status: Milestone 2 of 6 (sample data and importer). Dashboard and report are not built yet.
+
+## Run
+
+Tested with Python 3.14 on macOS.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn app.main:app
+```
+
+Open http://127.0.0.1:8000 and click **Load Trailside sample**. No credentials needed.
+
+Imports are all or nothing. Rows are matched on platform, account_id, campaign_id and date; each upload reports added, updated and identical rows.
 
 ## Sample data
 
 ```bash
 python3 scripts/generate_sample.py
-python3 -m unittest discover -s tests
+.venv/bin/python -m pytest
 ```
 
 | File | Purpose |

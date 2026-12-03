@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Import — Paid Media Reporting Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>Import campaign data</h1>
+  <p class="note">The Trailside sample is simulated data for a fictional brand.</p>
+
+  {% if result %}
+  <p class="ok" role="status">Import complete: {{ result.added }} added, {{ result.updated }} updated, {{ result.identical }} identical.</p>
+  {% endif %}
+  {% if errors %}
+  <div class="error" role="alert">
+    <p>Nothing was imported. Fix these and upload the file again:</p>
+    <ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <form action="/load-sample" method="post">
+    <button type="submit">Load Trailside sample</button>
+  </form>
+
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <label for="file">Campaign CSV (one row per campaign per day, USD)</label>
+    <input type="file" id="file" name="file" accept=".csv,text/csv" required>
+    <button type="submit">Upload CSV</button>
+    <a href="/sample.csv" download>Download sample CSV</a>
+  </form>
+
+  <h2>Stored data</h2>
+  {% if stored[0] %}
+  <p>{{ stored[0] }} rows stored, {{ stored[1] }} to {{ stored[2] }}. Total spend ${{ "{:,.2f}".format(stored[3] / 100) }}.</p>
+  {% else %}
+  <p>No data yet. Load the sample or upload a CSV.</p>
+  {% endif %}
+</main>
+</body>
+</html>
