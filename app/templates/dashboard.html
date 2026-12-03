@@ -11,8 +11,11 @@
 {% macro show(metrics, field) -%}
   {%- if not metrics.days %}—{% elif field == "roas" %}{{ metrics[field] | ratio }}{% elif field == "purchases" %}{{ metrics[field] | count }}{% else %}{{ metrics[field] | money }}{% endif -%}
 {%- endmacro %}
+<nav aria-label="Main">
+  <a href="/">Import</a>
+  <a href="/dashboard" aria-current="page">Dashboard</a>
+</nav>
 <main class="wide">
-  <nav><a href="/">Import</a> <a href="/dashboard">Dashboard</a></nav>
   <h1>Weekly performance</h1>
   <p class="note">Revenue and purchases are platform-reported. The Trailside sample is simulated data.</p>
 
@@ -83,7 +86,7 @@
   </table>
   </div>
 
-  <p><a href="/report?end={{ data.periods.current[1] }}&amp;platform={{ platform.replace(' ', '+') }}">Draft weekly report</a></p>
+  <p><a href="/report?end={{ data.periods.current[1] }}&amp;platform={{ platform.replace(' ', '+') }}" class="button">Draft weekly report</a></p>
   {% endif %}
 </main>
 </body>

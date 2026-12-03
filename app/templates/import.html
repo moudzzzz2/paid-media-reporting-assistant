@@ -7,8 +7,11 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+<nav aria-label="Main">
+  <a href="/" aria-current="page">Import</a>
+  <a href="/dashboard">Dashboard</a>
+</nav>
 <main>
-  <nav><a href="/">Import</a> <a href="/dashboard">Dashboard</a></nav>
   <h1>Import campaign data</h1>
   <p class="note">The Trailside sample is simulated data for a fictional brand.</p>
 
@@ -29,7 +32,7 @@
   <form action="/upload" method="post" enctype="multipart/form-data">
     <label for="file">Campaign CSV (one row per campaign per day, USD)</label>
     <input type="file" id="file" name="file" accept=".csv,text/csv" required>
-    <button type="submit">Upload CSV</button>
+    <button type="submit" class="secondary">Upload CSV</button>
     <a href="/sample.csv" download>Download sample CSV</a>
   </form>
 

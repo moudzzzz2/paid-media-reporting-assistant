@@ -7,8 +7,11 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+<nav aria-label="Main">
+  <a href="/">Import</a>
+  <a href="/dashboard">Dashboard</a>
+</nav>
 <main>
-  <nav><a href="/">Import</a> <a href="/dashboard">Dashboard</a></nav>
   <h1>Weekly report</h1>
   {% if error %}
   <p class="error" role="alert">{{ error }}</p>
