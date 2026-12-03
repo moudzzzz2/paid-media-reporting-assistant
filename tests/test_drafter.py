@@ -170,3 +170,8 @@ def test_numeric_campaign_name_does_not_let_model_figures_through(monkeypatch):
     data = two_week_rows([("40%", (0, 0), (200, 0))])
     model_returns(monkeypatch, [(data["alerts"][0]["id"], "Did conversion drop 40%?")])
     assert drafter.draft(data, use_ai=True)[1] == "rule-based (AI unavailable)"
+
+
+def test_committed_example_report_is_current():
+    example = Path(__file__).resolve().parent.parent / "samples" / "example_report.md"
+    assert example.read_text(encoding="utf-8") == drafter.draft(sample())[0]

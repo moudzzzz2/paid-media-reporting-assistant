@@ -1,12 +1,16 @@
 # Paid Media Reporting Assistant
 
+Upload campaign data, spot a performance change, check the numbers behind it, and export an editable weekly client report.
+
 **All data here is simulated.** Trailside is a fictional brand selling insulated bottles.
 
-Status: Milestone 5 of 6. Remaining: reviewer polish (screenshot, video, example report, clean-clone test).
+![Dashboard showing week-over-week totals and the Meta Prospecting ROAS alert](docs/dashboard.jpg)
 
-## Run
+Video walkthrough: not recorded yet.
 
-Tested with Python 3.14 on macOS.
+## Quick start
+
+Needs Python 3. No credentials or accounts.
 
 ```bash
 python3 -m venv .venv
@@ -14,9 +18,34 @@ python3 -m venv .venv
 .venv/bin/python -m uvicorn app.main:app
 ```
 
-Open http://127.0.0.1:8000 and click **Load Trailside sample**, then **View dashboard**. No credentials needed.
+Open http://127.0.0.1:8000, then:
 
-Imports are all or nothing. Rows are matched on platform, account_id, campaign_id and date; each upload reports added, updated and identical rows.
+1. Click **Load Trailside sample**, then **View dashboard**.
+2. Read the Meta Prospecting alert and open its figures.
+3. Click **Draft weekly report**, edit the text, then **Download Markdown**.
+
+## What the sample shows
+
+Week of Nov 9–15 against Nov 2–8: spend $3,425 (+$435), platform-reported revenue $11,400 (−$500). Meta Prospecting spent $400 more and recorded $1,000 less revenue; Meta Retargeting gained $700 on the same spend. [Example exported report](samples/example_report.md).
+
+## Imports
+
+CSV header (UTF-8, one row per campaign per day, USD, platform `Meta Ads` or `Google Ads`):
+
+```
+date,platform,account_id,campaign_id,campaign_name,currency,spend,impressions,clicks,purchases,revenue
+```
+
+An import is all or nothing. Rows are matched on platform, account_id, campaign_id and date, and each upload reports added, updated and identical rows.
+
+## Alert rules
+
+The 7 days ending on the selected date are compared with the 7 days before. Revenue and purchases are platform-reported.
+
+| Rule | Fires when |
+|---|---|
+| ROAS decline | Both weeks have 7 days of campaign data, each week spent at least $250, previous ROAS is above zero, and ROAS fell 20% or more |
+| Spend without purchases | Spend in the current week reached $100 with zero purchases (a partial week counts) |
 
 ## Weekly report
 
@@ -30,26 +59,27 @@ export ANTHROPIC_API_KEY=your-key
 
 The model only orders the findings and suggests questions. Figures come from the app, and model text containing figures is rejected. If the call fails or times out, the rule-based draft is used and labelled. AI mode sends campaign names and metrics for the flagged campaigns to Anthropic. It has been tested with a stubbed model only, not against the live API.
 
-## Alert rules
-
-The 7 days ending on the selected date are compared with the 7 days before. Revenue and purchases are platform-reported.
-
-| Rule | Fires when |
-|---|---|
-| ROAS decline | Both weeks have 7 days of campaign data, each week spent at least $250, previous ROAS is above zero, and ROAS fell 20% or more |
-| Spend without purchases | Spend in the current week reached $100 with zero purchases (a partial week counts) |
-
-## Sample data
-
-```bash
-python3 scripts/generate_sample.py
-.venv/bin/python -m pytest
-```
+## Sample files
 
 | File | Purpose |
 |---|---|
-| `samples/trailside_campaigns.csv` | 56 rows: 4 campaigns, Nov 2–15 2026, USD |
-| `samples/corrected_row.csv` | One existing row with spend +$10 |
-| `samples/invalid.csv` | A valid changed row, then a row with `abc` as spend |
+| `samples/trailside_campaigns.csv` | 56 rows: 4 campaigns, Nov 2–15 2026 |
+| `samples/corrected_row.csv` | One existing row with spend +$10 (reports 1 updated) |
+| `samples/invalid.csv` | A valid changed row, then `abc` as spend (nothing is imported) |
+| `samples/example_report.md` | Rule-based report exported from the sample |
 
-Week of Nov 9–15 against Nov 2–8: spend $3,425 (+$435), platform-reported revenue $11,400 (−$500).
+Regenerate the CSVs with `python3 scripts/generate_sample.py`.
+
+## Tests
+
+```bash
+.venv/bin/python -m pytest
+```
+
+Tested with Python 3.14 on macOS and the versions pinned in `requirements.txt`. A Starlette deprecation warning about `httpx` is expected.
+
+## Limits
+
+- Local, single-user tool with no sign-in. Do not expose it to a network.
+- One currency (USD) and two platforms.
+- The database is `trailside.db` in the project folder; delete it to start fresh.
