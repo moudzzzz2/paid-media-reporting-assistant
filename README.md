@@ -1,17 +1,21 @@
 # Paid Media Reporting Assistant
 
-Upload campaign data, spot a performance change, check the numbers behind it, and export an editable weekly client report.
+## What it is
+
+A small web app that runs on your own computer and turns daily Meta Ads and Google Ads results into a weekly performance report. It is for the person who manages paid ads and has to tell a client what changed.
+
+## What it does
+
+1. **Imports** daily campaign results from a CSV, rejecting the whole file if any row is wrong.
+2. **Compares** the latest 7 days with the 7 days before, in total and per campaign.
+3. **Flags** campaigns that cross a written, fixed rule, such as spending money with no purchases.
+4. **Drafts** a report you can edit and download as Markdown. AI help is optional.
+
+It does not connect to ad accounts or change campaigns, and it does not prove why results moved. It shows where to look.
 
 ## Why
 
 Each week someone running paid ads has to answer three questions: what changed, which campaign caused it, and what to check first. Doing that by hand means exporting from Meta and Google, lining up two weeks in a spreadsheet and writing up the result. This tool does the comparison the same way every time and leaves the judgement to the person.
-
-It does four things:
-
-1. **Imports** daily campaign results from a CSV, rejecting the whole file if any row is wrong.
-2. **Compares** the latest 7 days with the 7 days before, in total and per campaign.
-3. **Flags** campaigns that cross a written, fixed rule.
-4. **Drafts** a report you can edit and download as Markdown, with or without AI.
 
 **All data here is simulated.** Trailside is a fictional brand selling insulated bottles.
 
