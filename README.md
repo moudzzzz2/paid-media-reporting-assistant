@@ -59,7 +59,7 @@ set -a; source .env; set +a; .venv/bin/python -m uvicorn app.main:app
 
 Each click is a billed call, so set a spending cap on the key.
 
-The model only orders the findings and suggests questions. Figures come from the app, and model text containing figures is rejected. If the call fails or times out, the rule-based draft is used and labelled. AI mode sends campaign names and metrics for the flagged campaigns to the chosen provider (through OpenRouter, to OpenRouter and the model host). AI mode has been checked live once through OpenRouter on the sample data; the direct Anthropic path is untested live.
+The model only orders the findings and suggests questions. Figures come from the app, and model text containing figures is rejected. If the call fails or times out, the rule-based draft is used and labelled. AI mode sends campaign names and metrics for the flagged campaigns to the chosen provider (through OpenRouter, to OpenRouter and the model host). Through OpenRouter the app uses `google/gemini-3.5-flash-lite`, checked live once on the sample data; the direct Anthropic path is untested live.
 
 ## Sample files
 

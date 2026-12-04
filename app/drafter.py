@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from app.reporting import alert_text, count, date_range, display_name, money, percent, rate, ratio
 
 MODEL = "claude-opus-5-5"
-OPENROUTER_MODEL = "anthropic/claude-opus-5.5"
+OPENROUTER_MODEL = "google/gemini-3.5-flash-lite"
 OPENROUTER_URL = "https://openrouter.ai/api"  # Anthropic-compatible endpoint
 TIMEOUT_SECONDS = 30
 MAX_CHECK_CHARS = 300

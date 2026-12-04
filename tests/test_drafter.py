@@ -209,7 +209,7 @@ def test_openrouter_request_and_reply(monkeypatch, wrap):
     assert seen["client"]["base_url"] == "https://openrouter.ai/api"
     assert seen["client"]["auth_token"] == "test-not-a-real-key"
     assert seen["client"]["api_key"] is None  # the Anthropic key never goes to OpenRouter
-    assert seen["request"]["model"] == "anthropic/claude-opus-5.5"
+    assert seen["request"]["model"] == "google/gemini-3.5-flash-lite"
     assert "betas" not in seen["request"]
 
 
