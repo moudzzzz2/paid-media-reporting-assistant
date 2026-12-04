@@ -6,8 +6,6 @@ Upload campaign data, spot a performance change, check the numbers behind it, an
 
 ![Dashboard showing week-over-week totals and the Meta Prospecting ROAS alert](docs/dashboard.jpg)
 
-Video walkthrough: not recorded yet.
-
 ## Quick start
 
 Needs Python 3. No credentials or accounts.
